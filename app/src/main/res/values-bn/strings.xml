@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">ONE SHOP</string>
+    <string name="tagline">স্থানীয় ব্যবসা, এক প্ল্যাটফর্মে</string>
+    <string name="welcome_subtitle">কাছাকাছি দোকান খুঁজুন এবং সহজে কেনাকাটা করুন।</string>
+    <string name="user_enrolment">ব্যবহারকারী নিবন্ধন</string>
+    <string name="privacy_policy">গোপনীয়তা নীতি</string>
+    <string name="terms_conditions">শর্তাবলী</string>
+    <string name="help_support">সাহায্য ও সহায়তা</string>
+    <string name="admin_business_owner">অ্যাডমিন / ব্যবসার মালিক</string>
+    <string name="partner_employee">পার্টনার / কর্মচারী</string>
+    <string name="sign_in_google">Google দিয়ে সাইন ইন করুন</string>
+    <string name="enter_mobile_number">মোবাইল নম্বর লিখুন</string>
+    <string name="create_account">অ্যাকাউন্ট তৈরি করুন</string>
+    <string name="register_your_business">আপনার ব্যবসা নিবন্ধন করুন</string>
+    <string name="nav_home">হোম</string>
+    <string name="nav_search">খুঁজুন</string>
+    <string name="nav_orders">অর্ডার</string>
+    <string name="nav_favourites">পছন্দ</string>
+    <string name="nav_profile">প্রোফাইল</string>
+    <string name="nav_dashboard">ড্যাশবোর্ড</string>
+    <string name="nav_products">পণ্য</string>
+    <string name="nav_pos">পিওএস</string>
+    <string name="nav_more">আরও</string>
+</resources>

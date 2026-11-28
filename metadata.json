@@ -1,0 +1,6 @@
+{
+  "name": "ONE SHOP",
+  "description": "Multi-business retail management, POS billing, inventory, and local customer shopping platform",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

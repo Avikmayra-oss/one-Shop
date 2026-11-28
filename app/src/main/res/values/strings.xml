@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">ONE SHOP</string>
+    <string name="tagline">Local Commerce, Unified</string>
+    <string name="welcome_subtitle">Discover local shops and shop conveniently.</string>
+    <string name="user_enrolment">USER ENROLMENT</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="terms_conditions">Terms &amp; Conditions</string>
+    <string name="help_support">Help &amp; Support</string>
+    <string name="admin_business_owner">Admin / Business Owner</string>
+    <string name="partner_employee">Partner / Employee</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="enter_mobile_number">Enter Mobile Number</string>
+    <string name="create_account">CREATE ACCOUNT</string>
+    <string name="register_your_business">REGISTER YOUR BUSINESS</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_orders">Orders</string>
+    <string name="nav_favourites">Favourites</string>
+    <string name="nav_profile">Profile</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_products">Products</string>
+    <string name="nav_pos">POS</string>
+    <string name="nav_more">More</string>
+</resources>

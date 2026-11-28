@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-oneshop-5f42022c-c3e5-4214-9d73-4e4a24e4853d</string>
+    <string name="recaptcha_site_key" translatable="false">6Ld8lTYuAAAAAFZJ9tDHGh_B21ZNPJrGJMw4Co5D</string>
+</resources>

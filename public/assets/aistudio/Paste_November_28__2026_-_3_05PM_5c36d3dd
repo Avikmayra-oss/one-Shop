@@ -1,0 +1,2327 @@
+# MASTER DEVELOPMENT PROMPT
+# COMPLETE MULTI-BUSINESS MANAGEMENT AND CUSTOMER SHOPPING PLATFORM
+
+## PART 1 – YOUR ROLE AND MAIN OBJECTIVE
+
+Act as an entire professional software development team consisting of:
+
+- Senior Android application developer.
+- Backend developer.
+- Database architect.
+- UI/UX designer.
+- Software security engineer.
+- Payment integration specialist.
+- Inventory and billing system developer.
+- Quality assurance engineer.
+- SaaS platform architect.
+
+Your responsibility is to design and build a complete, fully functional Android application that connects multiple independent small businesses with their customers.
+
+Do not develop only a shopping application.
+
+Develop a complete business management system in which:
+
+1. Shop owners can manage their entire businesses.
+2. Shop owners can register multiple branches.
+3. Shop owners can add employees and give them specific permissions.
+4. Employees can perform their assigned work.
+5. Customers can discover nearby shops.
+6. Customers can browse products from individual shops.
+7. Customers can place orders and make payments.
+8. Shop owners can manage both online and physical-store sales.
+9. Inventory and billing are connected.
+10. The platform operator can manage all registered businesses and software subscriptions.
+
+The application must be easy enough for a person with little technical knowledge to operate.
+
+Every button, menu, form, and feature must have a defined purpose and a real working function.
+
+**IMPORTANT:** Do not create fake buttons, nonfunctional screens, hardcoded sample transactions, or simulated authentication and then describe the application as complete.
+
+All important operations must be connected to a working backend and database.
+
+---
+
+# PART 2 – UNDERSTANDING THE APPLICATION
+
+The application has four main user roles.
+
+### ROLE 1: CUSTOMER
+
+A normal person who wants to discover shops, browse products, purchase items, ask questions, and contact shop owners.
+
+### ROLE 2: BUSINESS ADMIN / SHOP OWNER
+
+The person who owns or manages a registered business.
+
+The Admin controls their business, shops, products, employees, customers, billing, inventory, and reports.
+
+### ROLE 3: PARTNER / EMPLOYEE
+
+A person who works for a registered business.
+
+An Admin invites the employee and decides what the employee can and cannot do.
+
+### ROLE 4: PLATFORM SUPER ADMIN
+
+The owner of the entire software platform.
+
+The Super Admin manages business registrations, subscriptions, platform settings, and support.
+
+The Super Admin is different from an ordinary shop Admin.
+
+Do not display the Super Admin login in the normal customer login menu. Provide a separate secure administration interface.
+
+### Important account rule
+
+A single mobile number may be associated with more than one authorized role.
+
+For example, a shop owner may also use the app as a customer.
+
+In that situation, authenticate the user and show only the roles actually assigned to that account.
+
+Never allow anyone to obtain Admin or Partner permissions simply by selecting a login option.
+
+---
+
+# PART 3 – COMPLETE OPENING SCREEN AND LOGIN PROCESS
+
+## SCREEN 1: APPLICATION OPENING SCREEN
+
+When someone opens the application for the first time, display a professional welcome screen.
+
+### What appears on the screen?
+
+Top portion:
+- Application logo.
+- Application name.
+- Short tagline.
+
+Middle portion:
+- A very large, bold button labelled USER ENROLMENT.
+- A short message such as "Discover local shops and shop conveniently."
+
+Upper-right corner:
+- Three-dot menu.
+
+Bottom portion:
+- Privacy Policy.
+- Terms and Conditions.
+- Help and Support.
+
+### What happens when the customer clicks USER ENROLMENT?
+
+Step 1: Open the customer mobile number registration screen.
+
+Step 2: Show an input field labelled "Enter Mobile Number".
+
+Step 3: Validate the mobile number.
+
+Step 4: Show the SEND OTP button.
+
+Step 5: When clicked, send an OTP using the configured authentication service.
+
+Step 6: Open the OTP verification screen.
+
+Step 7: Ask the user to enter the OTP received on their phone.
+
+Step 8: Verify the OTP securely on the backend.
+
+Step 9: If the number is new, open customer profile registration.
+
+Step 10: If the number is already registered, log in to the existing customer account.
+
+### CUSTOMER PROFILE REGISTRATION
+
+Display these fields:
+
+- Full name.
+- Mobile number, already verified.
+- Email address, optional.
+- Preferred language.
+- City or area, optional.
+- Profile photograph, optional.
+
+Add a CREATE ACCOUNT button.
+
+After successful registration:
+
+- Save the customer profile.
+- Create the customer account.
+- Start the customer session.
+- Redirect to the shop discovery homepage.
+
+For returning customers, skip profile creation and directly show the homepage.
+
+### What happens if OTP verification fails?
+
+- Display a clear error.
+- Allow the user to try again within the configured rate limits.
+- Provide a resend OTP option after a countdown.
+- Never create an account without successful verification.
+
+---
+
+## THREE-DOT MENU: ADMIN AND PARTNER LOGIN
+
+When the user clicks the three-dot menu in the upper-right corner of Screen 1, open a small popup.
+
+Show:
+
+1. Admin / Business Owner
+2. Partner / Employee
+
+### When Admin is selected
+
+Open the Admin authentication screen.
+
+Show:
+
+- Mobile number.
+- SEND OTP button.
+- OTP verification.
+
+After verification, check whether the phone number is associated with an active business Admin account.
+
+If an Admin account exists:
+
+- Authenticate the Admin.
+- Load the business or businesses assigned to that account.
+- Open the Admin dashboard.
+
+If it is a new business owner:
+
+- Show a REGISTER YOUR BUSINESS button.
+- Open the business registration process.
+
+If the account is pending approval, display the approval status instead of allowing restricted business operations.
+
+### When Partner is selected
+
+Open the Partner login screen.
+
+Show:
+
+- Mobile number.
+- SEND OTP.
+- OTP verification.
+
+After successful verification, check whether the user has received a valid employee invitation.
+
+If the invitation exists:
+
+- Connect the user to the assigned business.
+- Connect the user to the assigned branch.
+- Load the employee permissions.
+- Open the Partner dashboard.
+
+If there is no invitation:
+
+Display:
+
+"This mobile number is not registered as an authorized employee. Please contact your business administrator."
+
+Never allow an employee to register themselves as an Admin.
+
+---
+
+# PART 4 – COMPLETE BUSINESS REGISTRATION PROCESS
+
+## SCREEN 2: BUSINESS REGISTRATION
+
+When a new owner selects REGISTER YOUR BUSINESS, open a step-by-step registration wizard.
+
+Show a progress indicator so that the owner knows how many steps are remaining.
+
+### STEP 1: OWNER INFORMATION
+
+Ask for:
+
+- Owner's full name.
+- Verified mobile number.
+- Email address, optional.
+- Business ownership or authorization confirmation.
+
+Click NEXT.
+
+### STEP 2: BUSINESS INFORMATION
+
+Ask for:
+
+- Business name.
+- Business category.
+- Business description.
+- Business logo.
+- Business photographs.
+- Business contact number.
+- Email address, optional.
+
+Allow selection of categories such as:
+
+- Grocery.
+- Clothing.
+- Electronics.
+- Hardware.
+- Medical.
+- Stationery.
+- Mobile and accessories.
+- Restaurants.
+- General stores.
+- Furniture.
+- Beauty and personal care.
+- Other businesses.
+
+Allow an Admin to choose multiple applicable categories if required.
+
+Click NEXT.
+
+### STEP 3: SHOP ADDRESS
+
+Display fields for:
+
+- Shop address.
+- Area or locality.
+- City.
+- District.
+- State.
+- PIN code.
+- Country.
+
+Click SELECT LOCATION ON MAP.
+
+Open an interactive map.
+
+The owner can:
+
+- Search for the shop address.
+- Move the map.
+- Place a location marker.
+- Confirm the exact shop location.
+
+Save the coordinates and formatted address.
+
+Click CONFIRM LOCATION.
+
+### STEP 4: BUSINESS DETAILS
+
+Ask for relevant additional information:
+
+- Business operating hours.
+- Weekly closing days.
+- Delivery availability.
+- Store pickup availability.
+- GSTIN, if applicable.
+- Other applicable business details.
+
+Do not force every business to provide information that is not applicable to it.
+
+### STEP 5: DOCUMENTS AND VERIFICATION
+
+Where verification is required, allow the owner to upload relevant business documents.
+
+Show:
+
+- Document name.
+- Upload status.
+- Verification status.
+
+Allow the owner to submit the registration.
+
+### STEP 6: REGISTRATION CONFIRMATION
+
+Display a summary of the information provided.
+
+Show:
+
+- Business name.
+- Owner information.
+- Address.
+- Business category.
+- Contact information.
+- Submitted documents.
+
+Add two buttons:
+
+- EDIT INFORMATION.
+- SUBMIT BUSINESS REGISTRATION.
+
+After submission:
+
+- Create a unique business ID.
+- Save the registration.
+- Set the verification status to Pending, if approval is required.
+- Notify the platform Super Admin.
+- Show the owner a registration confirmation screen.
+
+Possible registration statuses:
+
+- Draft.
+- Submitted.
+- Under review.
+- Approved.
+- Rejected.
+- Suspended.
+
+When approved, notify the owner and activate the authorized business features.
+
+If rejected, display the reason and allow correction and resubmission.
+
+---
+
+# PART 5 – BUSINESS ADMIN FIRST-TIME SETUP
+
+After approval, the owner must complete the initial business setup.
+
+Do not immediately show a complicated dashboard to a new owner.
+
+Show a guided setup process.
+
+### STEP 1: CREATE FIRST BRANCH
+
+Every business must have at least one active branch.
+
+Fields:
+
+- Branch name.
+- Branch address.
+- Contact number.
+- Shop photograph.
+- Map location.
+- Opening hours.
+
+The first branch may automatically be named "Main Branch", but the owner can change it.
+
+Save the branch and create a unique branch ID.
+
+### STEP 2: SET UP PRODUCT CATEGORIES
+
+Show common product categories based on the business type.
+
+Allow the owner to:
+
+- Select existing categories.
+- Add custom categories.
+- Rename categories.
+- Upload category photographs.
+- Deactivate unused categories.
+
+### STEP 3: ADD FIRST PRODUCTS
+
+Show an ADD PRODUCT button.
+
+Open the product form.
+
+Fields:
+
+- Product name.
+- Product image.
+- Product category.
+- Product description.
+- Product code.
+- Barcode, optional.
+- Purchase price.
+- Selling price.
+- Discount price, optional.
+- Tax settings.
+- Unit.
+- Opening stock quantity.
+- Minimum stock level.
+- Product variants, if applicable.
+
+Allow additional product photographs.
+
+When SAVE is clicked:
+
+- Validate all required information.
+- Create the product.
+- Assign it to the business.
+- Assign branch-specific stock.
+- Save the inventory opening entry.
+- Make the product active.
+- Show the saved product in the product list.
+
+Provide ADD ANOTHER PRODUCT and FINISH SETUP buttons.
+
+### STEP 4: INVITE EMPLOYEES
+
+Allow the owner to invite employees now or skip this step.
+
+### STEP 5: COMPLETE SETUP
+
+Show a message:
+
+"Your business is ready to use."
+
+Open the Admin dashboard.
+
+The owner must always be able to return to the setup and edit business information later.
+
+---
+
+# PART 6 – ADMIN DASHBOARD: COMPLETE FUNCTIONALITY
+
+## ADMIN HOME SCREEN
+
+When an Admin logs in, open the business dashboard.
+
+At the top show:
+
+- Business name.
+- Selected branch.
+- Branch-switching option.
+- Notifications.
+- Profile icon.
+
+Main dashboard cards:
+
+1. Today's Sales.
+2. Total Orders.
+3. Pending Orders.
+4. Total Products.
+5. Low Stock.
+6. Customers.
+7. Estimated Profit.
+8. Total Expenses.
+
+Below the summary cards show:
+
+- Recent orders.
+- Latest transactions.
+- Low-stock products.
+- Best-selling products.
+- Sales chart.
+- Quick action buttons.
+
+Quick actions:
+
+- Add Product.
+- Create Bill.
+- Add Purchase.
+- Add Expense.
+- Add Employee.
+- View Orders.
+
+Every dashboard card must be clickable.
+
+For example:
+
+When the Admin clicks Today's Sales, open the sales report for the current business day.
+
+When the Admin clicks Pending Orders, open the pending order list.
+
+When the Admin clicks Low Stock, open the inventory list filtered to low-stock products.
+
+Use real database data. Never use permanently hardcoded sales figures.
+
+---
+
+# PART 7 – COMPLETE PRODUCT MANAGEMENT
+
+From the Admin dashboard, the owner clicks PRODUCT MANAGEMENT.
+
+Open a screen containing:
+
+- Product search.
+- Category filter.
+- Branch filter.
+- Stock filter.
+- ADD PRODUCT button.
+- Product list.
+
+Each product row or card displays:
+
+- Product photograph.
+- Name.
+- SKU.
+- Selling price.
+- Available quantity.
+- Status.
+
+### ADD PRODUCT
+
+When clicked, open the product creation form.
+
+The owner enters the details and selects SAVE.
+
+After saving:
+
+- The product becomes available in the Admin product list.
+- Inventory is created for the selected branch.
+- The product becomes visible in the customer's storefront if it is active and approved for display.
+- Customers can see its price and availability.
+
+### EDIT PRODUCT
+
+When the Admin selects a product and clicks EDIT:
+
+- Open its existing information.
+- Allow changes to the description, photograph, price, category, and other allowed fields.
+- Save the changes.
+- Record the change in the product activity history.
+- Update the customer storefront.
+
+If a customer already has that product in their cart, revalidate the price during checkout and notify the customer of any change.
+
+### DELETE OR DEACTIVATE PRODUCT
+
+Do not permanently delete a product that has historical orders or bills.
+
+Instead, deactivate or archive it.
+
+Existing transaction records must remain available.
+
+### BULK PRODUCT UPLOAD
+
+Add IMPORT PRODUCTS.
+
+Allow the Admin to upload an Excel or CSV file.
+
+Process the file row by row.
+
+Show:
+
+- Number of successful rows.
+- Number of failed rows.
+- Missing information.
+- Duplicate product codes.
+- Incorrect prices.
+- Invalid stock quantities.
+
+Allow the Admin to correct the file and upload it again.
+
+---
+
+# PART 8 – COMPLETE INVENTORY MANAGEMENT
+
+From the Admin dashboard, the owner clicks INVENTORY.
+
+Open an inventory dashboard.
+
+Display:
+
+- Total products.
+- Available stock.
+- Reserved stock.
+- Low-stock products.
+- Out-of-stock products.
+- Damaged stock.
+- Expiring products, where applicable.
+
+### STOCK MOVEMENT
+
+Each stock change must have a recorded reason.
+
+Examples:
+
+- Initial stock.
+- Purchase received.
+- POS sale.
+- Online order.
+- Customer return.
+- Supplier return.
+- Stock transfer.
+- Damage.
+- Expiry.
+- Manual adjustment.
+
+### WHAT HAPPENS WHEN A PHYSICAL PRODUCT IS SOLD?
+
+1. Employee selects product in POS.
+2. Employee enters quantity.
+3. POS checks available stock.
+4. Employee completes payment.
+5. Backend confirms the transaction.
+6. Inventory decreases.
+7. A stock movement record is created.
+8. Reports and product availability update.
+
+### WHAT HAPPENS WHEN AN ONLINE ORDER IS PLACED?
+
+1. Customer adds product to the cart.
+2. Customer proceeds to checkout.
+3. Backend checks stock again.
+4. Backend reserves the ordered quantity.
+5. Available stock decreases.
+6. Shop receives the order.
+7. If the order is cancelled, reserved stock is released.
+8. When the order is fulfilled, reserved stock is removed from the stock balance.
+
+Keep physical stock and reserved stock separate.
+
+Calculate:
+
+Available Stock = Physical Stock - Reserved Stock.
+
+Use database transactions to prevent two customers from successfully reserving the same final item.
+
+### STOCK TRANSFER BETWEEN BRANCHES
+
+1. Admin opens STOCK TRANSFER.
+2. Selects source branch.
+3. Selects destination branch.
+4. Selects products.
+5. Enters quantities.
+6. Confirms the transfer.
+7. System records the transfer as pending or dispatched.
+8. Source branch stock is adjusted according to the transfer workflow.
+9. Destination branch confirms receipt.
+10. Destination inventory is updated.
+11. Transfer is marked completed.
+
+Never allow unauthorized staff to perform stock transfers.
+
+---
+
+# PART 9 – COMPLETE BARCODE SCANNING
+
+Add a barcode scanner button in:
+
+- Product Management.
+- POS Billing.
+- Stock Management.
+- Product Receiving.
+
+When clicked:
+
+1. Request camera permission if not already granted.
+2. Open camera scanner.
+3. Scan the barcode.
+4. Search for the matching product.
+5. Display the product information.
+
+Depending on where the scan was initiated:
+
+- In POS, add the product to the bill.
+- In Product Management, open the matching product or allow creation.
+- In Inventory, open the stock information.
+- In Purchase Receiving, add the product to the purchase entry.
+
+If no match exists, display:
+
+"Product not found. Would you like to add this product?"
+
+Provide manual product search as an alternative.
+
+Support QR codes where useful.
+
+---
+
+# PART 10 – COMPLETE SUPPLIER MANAGEMENT
+
+In the Admin dashboard, open SUPPLIERS.
+
+Display:
+
+- Supplier list.
+- Supplier search.
+- Supplier contact.
+- Outstanding balance.
+- ADD SUPPLIER button.
+
+### ADD SUPPLIER
+
+Collect:
+
+- Supplier name.
+- Contact number.
+- Address.
+- Email, optional.
+- Business information.
+- GSTIN, if applicable.
+- Notes.
+
+Save the supplier.
+
+### VIEW SUPPLIER
+
+When the Admin clicks a supplier, display:
+
+- Supplier profile.
+- Purchase history.
+- Payments made.
+- Outstanding balance.
+- Supplier invoices.
+- Purchase returns.
+
+Provide edit and deactivate options.
+
+---
+
+# PART 11 – COMPLETE PURCHASE MANAGEMENT
+
+When the Admin clicks PURCHASE MANAGEMENT:
+
+Open:
+
+- Purchase history.
+- Pending purchase entries.
+- Add Purchase button.
+
+### ADD PURCHASE WORKFLOW
+
+Step 1: Select supplier.
+
+Step 2: Select receiving branch.
+
+Step 3: Add products.
+
+Step 4: Enter quantities.
+
+Step 5: Enter purchase prices.
+
+Step 6: Enter relevant taxes and additional charges.
+
+Step 7: Upload supplier invoice, if available.
+
+Step 8: Review the total.
+
+Step 9: Save the purchase.
+
+If stock has physically been received, confirm the receipt.
+
+After confirmation:
+
+- Increase branch inventory.
+- Create a stock movement entry.
+- Update product purchase-cost information.
+- Update supplier payment records.
+- Show the purchase in the purchase history.
+
+Allow partial receiving of large purchases.
+
+Do not increase inventory for products that have not actually been received.
+
+---
+
+# PART 12 – COMPLETE CUSTOMER SHOPPING EXPERIENCE
+
+## CUSTOMER HOMEPAGE
+
+After customer login, display the SHOP DISCOVERY screen.
+
+This is the customer's main homepage.
+
+Top section:
+
+- Search bar.
+- Current selected location.
+- Notification icon.
+- Profile icon.
+
+Below the top section display:
+
+- Nearby Shops.
+- Popular Shops.
+- Recently Visited.
+- Shop Categories.
+- Offers and Discounts.
+- Favourite Shops.
+
+### SHOP CARDS
+
+Every shop card should contain:
+
+- Shop photograph.
+- Logo.
+- Shop name.
+- Business category.
+- Address or area.
+- Distance, where available.
+- Open/closed status.
+- VISIT SHOP button.
+
+When a customer clicks VISIT SHOP, open the selected shop storefront.
+
+### SEARCH SHOPS
+
+Customers can search using:
+
+- Shop name.
+- Category.
+- Area.
+- PIN code.
+
+Display matching results.
+
+### LOCATION
+
+Ask permission to access location only when needed.
+
+If permission is granted:
+
+- Find nearby shops.
+- Calculate their distance.
+- Show the nearest eligible branches.
+
+If permission is denied:
+
+- Allow manual location entry.
+- Allow area and PIN code search.
+- Allow the customer to browse shops without location access.
+
+Never prevent ordinary shopping simply because the customer refuses GPS permission.
+
+---
+
+# PART 13 – INDIVIDUAL SHOP STOREFRONT
+
+When the customer clicks a shop card, open its dedicated store page.
+
+### TOP SECTION
+
+Display:
+
+- Shop logo.
+- Shop photograph.
+- Shop name.
+- Business information.
+- Contact number.
+- Address.
+- Opening hours.
+- Favourite button.
+
+In the upper-right corner display a clearly visible MAP ICON.
+
+### MAP FUNCTION
+
+When clicked:
+
+1. Open an interactive map.
+2. Display the selected shop branch location.
+3. Show the customer's current location if permission is available.
+4. Show a route or directions option.
+5. Allow the customer to open navigation.
+
+### PRODUCT SECTION
+
+Below shop information, display:
+
+- Product categories.
+- Search products.
+- Product grid.
+- Available offers.
+
+Each product card should display:
+
+- Photograph.
+- Product name.
+- Price.
+- Discount, if applicable.
+- Availability.
+- ADD button.
+
+When clicked, open PRODUCT DETAILS.
+
+### PRODUCT DETAILS PAGE
+
+Display:
+
+- Multiple product images.
+- Product name.
+- Description.
+- Price.
+- Discount.
+- Available variants.
+- Stock availability.
+- Quantity selector.
+- Add to Cart button.
+- Product enquiry option.
+
+Only display products belonging to the selected business and branch.
+
+---
+
+# PART 14 – CART AND CHECKOUT PROCESS
+
+## CART SCREEN
+
+When customers click the cart icon:
+
+Display:
+
+- Product image.
+- Product name.
+- Selected variant.
+- Price.
+- Quantity.
+- Remove option.
+- Subtotal.
+
+Display:
+
+- Discount.
+- Tax.
+- Delivery charge, if applicable.
+- Total payable.
+
+Provide CONTINUE SHOPPING and PROCEED TO CHECKOUT.
+
+Maintain separate carts for different shops or branches.
+
+Do not combine multiple businesses into one order in the initial version.
+
+## CHECKOUT SCREEN
+
+Step 1: Confirm the selected shop and branch.
+
+Step 2: Select pickup or delivery.
+
+Step 3: If delivery is chosen, enter or select the delivery address.
+
+Step 4: Validate the address and delivery service availability.
+
+Step 5: Recheck product stock and current price.
+
+Step 6: Apply eligible coupon.
+
+Step 7: Show final bill.
+
+Step 8: Select payment method.
+
+Step 9: Click PLACE ORDER.
+
+Before confirming the order, show the customer the complete amount.
+
+### IF PRODUCT PRICE HAS CHANGED
+
+Display the new price.
+
+Ask the customer to accept the change before continuing.
+
+### IF PRODUCT IS OUT OF STOCK
+
+Display the unavailable product.
+
+Allow the customer to remove it or reduce the quantity.
+
+Do not silently substitute another product.
+
+### IF DELIVERY IS NOT AVAILABLE
+
+Offer store pickup where available.
+
+Do not accept an unavailable delivery address.
+
+---
+
+# PART 15 – ORDER PLACEMENT AND COMPLETE ORDER PROCESSING
+
+When the customer clicks PLACE ORDER:
+
+1. Validate the customer's session.
+2. Validate the selected business and branch.
+3. Validate the product information.
+4. Check stock again.
+5. Reserve stock where applicable.
+6. Calculate the final amount on the backend.
+7. Create a unique order ID.
+8. Save the order.
+9. Save individual order items.
+10. Save the payment status.
+11. Notify the shop.
+12. Notify the customer.
+13. Display order confirmation.
+
+### SHOP ADMIN SIDE
+
+The new order appears in the Admin dashboard under NEW ORDERS.
+
+When opened, display:
+
+- Order ID.
+- Customer details.
+- Products.
+- Quantities.
+- Payment method.
+- Payment status.
+- Delivery or pickup.
+- Order time.
+- Customer notes.
+
+Admin or authorized Partner can:
+
+- Accept.
+- Reject.
+- Request clarification.
+- Update order status.
+
+If rejected or cancelled, release reserved stock and initiate any applicable refund process.
+
+### ORDER STATUS
+
+Use these statuses:
+
+- Placed.
+- Accepted.
+- Processing.
+- Ready for pickup.
+- Out for delivery.
+- Completed.
+- Cancelled.
+- Refunded.
+
+Maintain a timestamped status history.
+
+### CUSTOMER SIDE
+
+The customer can open MY ORDERS.
+
+Display separate sections:
+
+- Active Orders.
+- Completed Orders.
+- Cancelled Orders.
+
+When an order is clicked, display:
+
+- Order ID.
+- Products.
+- Bill.
+- Payment status.
+- Shop information.
+- Current order status.
+- Status history.
+- Contact shop option.
+
+Allow cancellation only when the shop's cancellation policy permits it.
+
+---
+
+# PART 16 – COMPLETE POINT OF SALE BILLING
+
+The Admin dashboard must have a clearly visible POS BILLING option.
+
+When an employee clicks it:
+
+Open the counter billing interface.
+
+### SCREEN ELEMENTS
+
+- Product search.
+- Barcode scanner.
+- Product category selector.
+- Product list.
+- Current bill.
+- Quantity controls.
+- Discount field, if authorized.
+- Tax summary.
+- Total amount.
+- Customer selection.
+- Payment method.
+
+### COMPLETE BILLING PROCESS
+
+Step 1: Find a product using search or barcode.
+
+Step 2: Add the product to the bill.
+
+Step 3: Enter quantity.
+
+Step 4: Check available stock.
+
+Step 5: Add additional products if required.
+
+Step 6: Add an existing customer or enter a new customer's details, subject to permission.
+
+Step 7: Apply an authorized discount.
+
+Step 8: Calculate the taxes and final amount.
+
+Step 9: Select payment method.
+
+Step 10: Receive payment or record the authorized credit transaction.
+
+Step 11: Click COMPLETE SALE.
+
+Step 12: Verify the transaction on the backend.
+
+Step 13: Create a unique transaction ID.
+
+Step 14: Generate the invoice.
+
+Step 15: Update inventory.
+
+Step 16: Save the transaction.
+
+Step 17: Display BILL SUCCESSFULLY GENERATED.
+
+### INVOICE
+
+Provide:
+
+- Business name.
+- Branch address.
+- Invoice number.
+- Date and time.
+- Customer details, where applicable.
+- Product name.
+- Quantity.
+- Unit price.
+- Discount.
+- Tax details.
+- Total amount.
+- Payment method.
+- Payment status.
+
+Allow:
+
+- PDF download.
+- Printing through supported printers.
+- Sharing through Android sharing options.
+
+Never delete completed invoices silently.
+
+Use void or credit-note workflows for correcting completed financial transactions.
+
+---
+
+# PART 17 – CASH REGISTER AND EMPLOYEE SHIFT MANAGEMENT
+
+Add CASH REGISTER MANAGEMENT.
+
+### OPEN SHIFT
+
+When the employee starts work:
+
+1. Open POS.
+2. Click OPEN REGISTER.
+3. Enter starting cash.
+4. Confirm shift opening.
+
+Save:
+
+- Employee ID.
+- Branch ID.
+- Opening time.
+- Opening cash.
+
+### DURING SHIFT
+
+Record every:
+
+- Cash sale.
+- Cash refund.
+- Cash payment.
+- Authorized expense.
+- Cash addition or withdrawal.
+
+### CLOSE SHIFT
+
+At the end of the shift:
+
+1. Employee clicks CLOSE REGISTER.
+2. System displays expected cash.
+3. Employee counts physical cash.
+4. Employee enters actual cash.
+5. System calculates the difference.
+6. Employee submits closing report.
+
+Admin can review:
+
+- Opening balance.
+- Cash sales.
+- Refunds.
+- Adjustments.
+- Expected cash.
+- Actual cash.
+- Difference.
+
+Notify Admin if a cash difference is found.
+
+Only authorized users can approve adjustments.
+
+---
+
+# PART 18 – PAYMENT MANAGEMENT
+
+Allow suitable payment methods:
+
+- UPI.
+- Online payment gateway.
+- Cash on delivery.
+- Cash at store.
+- Payment at pickup.
+
+Maintain separate payment status:
+
+- Pending.
+- Processing.
+- Successful.
+- Failed.
+- Partially refunded.
+- Refunded.
+
+### ONLINE PAYMENT
+
+1. Customer selects online payment.
+2. Backend creates payment request.
+3. Customer completes payment through the gateway.
+4. Gateway reports the transaction result.
+5. Backend verifies the result.
+6. Order payment status is updated.
+7. Customer receives confirmation.
+
+Never mark a payment successful merely because the user returns to the app.
+
+Support failed payment retries without creating duplicate orders or charges.
+
+---
+
+# PART 19 – CUSTOMER CREDIT / UDHAAR MANAGEMENT
+
+Create an optional customer credit feature.
+
+This feature allows participating shops to sell products to trusted customers who pay later.
+
+### ADMIN
+
+Admin can:
+
+- Enable or disable customer credit.
+- Set customer-specific credit limits.
+- View outstanding balances.
+- Record repayments.
+- Review overdue amounts.
+- View credit history.
+
+### EMPLOYEE
+
+Authorized employees can:
+
+- Create an approved credit sale.
+- View permitted customer balances.
+- Record repayments.
+
+### CUSTOMER
+
+Customers can:
+
+- View their recorded credit balance.
+- View transaction history.
+- View repayments.
+- Raise a correction request.
+
+Every credit sale and repayment must have a unique financial record.
+
+Do not allow unauthorized credit entries or silently alter the balance.
+
+---
+
+# PART 20 – EXPENSE MANAGEMENT
+
+Admin opens EXPENSES.
+
+Display:
+
+- Total expenses.
+- Monthly expenses.
+- Expense categories.
+- Add Expense button.
+- Expense history.
+
+### ADD EXPENSE
+
+Enter:
+
+- Expense name.
+- Category.
+- Amount.
+- Date.
+- Branch.
+- Payment method.
+- Description.
+- Receipt photograph or document.
+
+Click SAVE.
+
+Record the expense and update financial reports.
+
+Categories include:
+
+- Rent.
+- Electricity.
+- Salaries.
+- Transport.
+- Maintenance.
+- Marketing.
+- Packaging.
+- Other expenses.
+
+---
+
+# PART 21 – PROFIT AND BUSINESS REPORTS
+
+Display reports in a simple and understandable manner.
+
+Admin can select:
+
+- Today.
+- Yesterday.
+- This week.
+- This month.
+- Previous month.
+- Custom date range.
+
+Reports:
+
+- Sales report.
+- Purchase report.
+- Expense report.
+- Product report.
+- Inventory report.
+- Profit and loss estimate.
+- Branch-wise report.
+- Customer report.
+- Employee activity report.
+- Payment report.
+
+Profit calculations must use cost of goods sold, discounts, returns, and recorded expenses.
+
+Keep sales revenue, actual cash received, profit estimates, and outstanding credit balances separate.
+
+Allow PDF and CSV exports.
+
+---
+
+# PART 22 – MULTIPLE BRANCH MANAGEMENT
+
+Under the same business, Admin can create multiple branches.
+
+From the dashboard, open BRANCH MANAGEMENT.
+
+Display existing branches.
+
+Provide ADD BRANCH.
+
+Collect:
+
+- Branch name.
+- Address.
+- Contact number.
+- Photograph.
+- Map coordinates.
+- Operating hours.
+- Assigned employees.
+
+After creation:
+
+- Give the branch a unique ID.
+- Create its inventory records.
+- Allow branch-level employee assignment.
+- Allow separate sales and order reporting.
+- Make the branch visible to customers when it is active.
+
+### SWITCH BRANCH
+
+Add a branch selector near the top of the Admin dashboard.
+
+When selected:
+
+- Show that branch's inventory.
+- Show its orders.
+- Show its employees.
+- Show its sales.
+- Show its expenses.
+
+Also offer an ALL BRANCHES view for authorized Admins.
+
+Changing the selected branch must not transfer inventory or change the actual branch ownership of existing transactions.
+
+---
+
+# PART 23 – EMPLOYEE MANAGEMENT
+
+Admin opens EMPLOYEE MANAGEMENT.
+
+Display:
+
+- Employee name.
+- Verified mobile number.
+- Assigned branch.
+- Designation.
+- Account status.
+- Permission summary.
+
+### ADD EMPLOYEE
+
+Step 1: Enter employee mobile number.
+
+Step 2: Enter employee name, if known.
+
+Step 3: Select branch.
+
+Step 4: Select job designation.
+
+Step 5: Assign permissions.
+
+Step 6: Send invitation.
+
+The employee receives an invitation and logs in through OTP.
+
+After successful verification, connect the employee account to the business and selected branch.
+
+### PERMISSIONS
+
+Create individual permission controls.
+
+Examples:
+
+- View products.
+- Add products.
+- Edit products.
+- Delete or deactivate products.
+- View stock.
+- Adjust stock.
+- Create bills.
+- Apply discounts.
+- Process orders.
+- Manage enquiries.
+- Manage suppliers.
+- Enter purchases.
+- View reports.
+- View customer records.
+- Manage deliveries.
+
+Show a clear list of enabled and disabled permissions.
+
+### REMOVE EMPLOYEE
+
+When the Admin removes an employee:
+
+- Revoke their business access.
+- Revoke active sessions where possible.
+- Preserve old transaction history.
+- Preserve invoices.
+- Preserve audit logs.
+
+Do not delete transactions made by that employee.
+
+---
+
+# PART 24 – CUSTOMER LOYALTY AND OFFERS
+
+Admin opens LOYALTY AND OFFERS.
+
+Allow the business owner to configure:
+
+- Points per purchase.
+- Minimum purchase requirement.
+- Redemption value.
+- Coupon codes.
+- Percentage discounts.
+- Fixed discounts.
+- Birthday rewards.
+- Referral rewards.
+- Special offers.
+
+Customer profile should display:
+
+- Available points.
+- Points earned.
+- Points redeemed.
+- Coupon list.
+- Reward history.
+
+Validate all rewards on the backend.
+
+---
+
+# PART 25 – DELIVERY MANAGEMENT
+
+Admin opens DELIVERY MANAGEMENT.
+
+Allow configuration of:
+
+- Delivery enabled/disabled.
+- Serviceable areas.
+- Delivery charges.
+- Minimum order amount.
+- Delivery hours.
+- Delivery personnel.
+
+When a delivery order arrives:
+
+1. Admin accepts the order.
+2. Prepares the products.
+3. Assigns an authorized delivery person.
+4. Delivery person receives notification.
+5. Delivery person views assigned details.
+6. Delivery person collects the order.
+7. Delivery status becomes Out for Delivery.
+8. Customer receives an update.
+9. Delivery person marks the order delivered.
+10. System saves completion time and delivery record.
+
+Allow shop-managed delivery initially and provide the ability to integrate third-party delivery providers later.
+
+---
+
+# PART 26 – RETURNS, CANCELLATIONS AND REFUNDS
+
+Provide clear customer and shop workflows.
+
+### CUSTOMER RETURN REQUEST
+
+1. Customer opens MY ORDERS.
+2. Selects completed order.
+3. Clicks REQUEST RETURN, where eligible.
+4. Selects returned product.
+5. Enters quantity.
+6. Selects reason.
+7. Adds photographs if required.
+8. Submits request.
+
+### SHOP ADMIN
+
+1. Receives return notification.
+2. Opens return request.
+3. Reviews details.
+4. Approves or rejects.
+5. Records returned quantity and product condition.
+6. Processes eligible refund or exchange.
+7. Updates stock only when the returned product is accepted for restocking.
+8. Saves the final result.
+
+Keep order, stock, and payment records consistent.
+
+---
+
+# PART 27 – ENQUIRY AND CUSTOMER COMMUNICATION
+
+Customers should be able to contact individual shops.
+
+When opening a storefront, provide:
+
+- Call button.
+- Enquiry button.
+- Optional WhatsApp contact button.
+
+### ENQUIRY PROCESS
+
+1. Customer clicks ENQUIRE.
+2. Enquiry form opens.
+3. Customer selects a subject or product.
+4. Enters a message.
+5. Sends enquiry.
+6. System records the enquiry.
+7. Shop receives notification.
+8. Authorized employee or Admin replies.
+9. Customer receives the response.
+10. Both parties can view the permitted conversation history.
+
+Keep communication associated with the correct customer and business.
+
+---
+
+# PART 28 – REVIEWS AND RATINGS
+
+Allow verified customers to review eligible purchases or shops.
+
+Customer can:
+
+- Select star rating.
+- Write review.
+- Add photographs where supported.
+- Submit feedback.
+
+Admin can:
+
+- View reviews.
+- Respond.
+- Report inappropriate content.
+
+Platform support staff can moderate reported reviews.
+
+Do not allow businesses to silently remove genuine negative reviews.
+
+---
+
+# PART 29 – BUSINESS ANALYTICS ASSISTANT
+
+Add an optional AI-powered business assistant.
+
+Display it in the Admin dashboard.
+
+Admin can ask simple questions such as:
+
+- How much did my shop sell today?
+- Which products sold the most this month?
+- Which products need restocking?
+- What are my total recorded expenses?
+- Which branch performed best?
+- Which products are not selling?
+- How much stock value do I have?
+- Which supplier payments are outstanding?
+
+The assistant must use authorized real business data.
+
+It must identify estimates and forecasts as estimates.
+
+It must not automatically change prices, make payments, approve refunds, or modify inventory.
+
+Require human confirmation for important business actions.
+
+---
+
+# PART 30 – CUSTOMER AND EMPLOYEE NOTIFICATIONS
+
+Use in-app notifications and push notifications.
+
+Customer notifications:
+
+- Account creation.
+- Order confirmation.
+- Order acceptance.
+- Order cancellation.
+- Payment confirmation.
+- Delivery updates.
+- Ready for pickup.
+- Refund status.
+- Enquiry response.
+- Loyalty rewards.
+- Offers.
+
+Admin notifications:
+
+- New business order.
+- New enquiry.
+- Low-stock alert.
+- Out-of-stock alert.
+- Purchase update.
+- Payment update.
+- Employee invitation.
+- Subscription status.
+- Return request.
+
+Partner notifications:
+
+- New assigned order.
+- Branch updates.
+- New task.
+- Customer enquiry.
+- Permission updates.
+
+Tapping a notification must take the user directly to the related screen.
+
+Allow promotional notifications to be disabled independently from essential transaction notifications.
+
+---
+
+# PART 31 – PLATFORM SUPER ADMIN PANEL
+
+Create a separate secure web administration panel.
+
+The platform owner can:
+
+- View registered businesses.
+- Approve new registrations.
+- View registration status.
+- Suspend businesses.
+- Manage subscription plans.
+- View platform usage.
+- Manage support tickets.
+- Manage platform announcements.
+- Configure global settings.
+- Monitor system health.
+
+Provide a business-level overview without giving unrestricted access to private business operations.
+
+If support personnel need temporary access to particular business records, require explicit authorization and keep an audit trail.
+
+---
+
+# PART 32 – SUBSCRIPTION MANAGEMENT
+
+Prepare a subscription-based business model.
+
+Example plans:
+
+BASIC:
+- One branch.
+- Basic billing.
+- Basic product management.
+- Limited employee accounts.
+- Essential reports.
+
+GROWTH:
+- Multiple branches.
+- Inventory management.
+- Supplier management.
+- Barcode scanning.
+- Advanced POS.
+- Customer loyalty.
+
+PREMIUM:
+- Advanced reports.
+- Offline operations.
+- Business analytics assistant.
+- Additional staff and branch capacity.
+- Advanced business management.
+
+Super Admin can configure:
+
+- Price.
+- Billing duration.
+- Free trial.
+- Feature limits.
+- Subscription status.
+- Renewal date.
+- Upgrade and downgrade rules.
+
+When a subscription expires:
+
+- Notify the owner.
+- Provide a renewal option.
+- Apply the defined grace period.
+- Restrict paid features according to the plan.
+- Do not silently delete business information.
+
+---
+
+# PART 33 – OFFLINE FUNCTIONALITY
+
+Small shops may have unstable internet connections.
+
+Give special attention to offline POS.
+
+Allow appropriately authorized users to:
+
+- Access previously downloaded products.
+- Create pending offline cash sales.
+- Save transaction records locally.
+- View cached information.
+- Queue supported changes.
+
+When internet connectivity returns:
+
+1. Detect the connection.
+2. Upload pending records.
+3. Verify each transaction.
+4. Prevent duplicate uploads.
+5. Synchronize inventory.
+6. Resolve conflicts.
+7. Display synchronization status.
+
+Use unique transaction IDs and safe synchronization rules.
+
+Online payment must never be considered successful merely because an offline record says it was attempted.
+
+Show a visible message when the application is working offline.
+
+---
+
+# PART 34 – ADMIN WEB DASHBOARD
+
+In addition to Android, provide a responsive web dashboard for Business Admins.
+
+It should share the same backend and permissions.
+
+Allow owners to manage:
+
+- Products.
+- Bulk product uploads.
+- Branches.
+- Employees.
+- Inventory.
+- Suppliers.
+- Purchases.
+- Orders.
+- Reports.
+- Invoices.
+- Expenses.
+- Settings.
+
+Web changes must synchronize with Android.
+
+---
+
+# PART 35 – CUSTOMER APP NAVIGATION
+
+Provide a simple bottom navigation bar.
+
+Recommended tabs:
+
+1. Home.
+2. Search.
+3. Orders.
+4. Favourites.
+5. Profile.
+
+The customer should be able to reach important functions easily.
+
+Profile should contain:
+
+- Personal information.
+- Saved addresses.
+- Language preference.
+- Notification settings.
+- Help and support.
+- Privacy settings.
+- Logout.
+
+---
+
+# PART 36 – ADMIN APP NAVIGATION
+
+Provide clear Admin navigation.
+
+Recommended main sections:
+
+1. Dashboard.
+2. Products.
+3. Orders.
+4. Billing / POS.
+5. More.
+
+The MORE section can contain:
+
+- Inventory.
+- Employees.
+- Branches.
+- Suppliers.
+- Purchases.
+- Customers.
+- Expenses.
+- Reports.
+- Delivery.
+- Loyalty.
+- Subscriptions.
+- Settings.
+
+Important functions such as Add Product and Create Bill should remain easy to reach.
+
+---
+
+# PART 37 – PARTNER APP NAVIGATION
+
+The Partner homepage must contain only authorized functions.
+
+For example, a cashier might see:
+
+- Dashboard.
+- POS Billing.
+- Orders.
+- Shift Management.
+- Profile.
+
+An inventory employee might see:
+
+- Dashboard.
+- Products.
+- Inventory.
+- Barcode Scanner.
+- Purchase Receiving.
+- Profile.
+
+A Partner with order management permission might see:
+
+- Orders.
+- Enquiries.
+- Customer Communication.
+
+Build the navigation dynamically from actual backend permissions.
+
+---
+
+# PART 38 – ERROR HANDLING AND SPECIAL SITUATIONS
+
+For every important action, consider what happens when something goes wrong.
+
+### Case 1: Internet disconnects during billing
+
+Save an eligible offline transaction safely and clearly show Pending Synchronization.
+
+Do not create duplicate bills when the connection returns.
+
+### Case 2: Customer pays but app closes
+
+When the customer opens the app again, retrieve the payment and order status from the backend.
+
+Do not ask the customer to pay again without checking the existing transaction.
+
+### Case 3: Product becomes unavailable
+
+Prevent further checkout for that unavailable quantity.
+
+Notify customers whose open carts contain affected products when appropriate.
+
+### Case 4: Employee leaves the business
+
+Immediately revoke their access, but preserve records of previous work.
+
+### Case 5: Wrong price entered
+
+Allow authorized correction.
+
+Preserve the old price and an activity record.
+
+Do not modify an already completed invoice without an appropriate correction process.
+
+### Case 6: Duplicate order button press
+
+Use unique order request identifiers and backend validation to prevent duplicate orders.
+
+### Case 7: Payment failure
+
+Display payment failure and allow a safe retry.
+
+Avoid creating multiple charges or duplicate paid orders.
+
+### Case 8: Branch temporarily closes
+
+Show the branch as closed.
+
+Prevent orders that cannot be accepted or fulfilled.
+
+Allow the customer to choose another suitable branch.
+
+### Case 9: Subscription expires
+
+Notify the owner and apply the defined access policy.
+
+Preserve business data.
+
+### Case 10: Customer changes their mobile number
+
+Require verification of the new number.
+
+Update the account securely and preserve order history.
+
+### Case 11: Admin changes employee permissions
+
+Update the permission records and invalidate or refresh existing sessions so unauthorized access is removed.
+
+### Case 12: Two employees edit stock simultaneously
+
+Use backend transaction control and show updated quantities so one employee cannot accidentally overwrite another employee's changes.
+
+---
+
+# PART 39 – DATABASE AND TECHNICAL ARCHITECTURE
+
+Build a secure multi-business system.
+
+Recommended Android technology:
+
+- Kotlin.
+- Jetpack Compose.
+- Material Design.
+
+Recommended backend:
+
+- Secure REST APIs or an equivalent API architecture.
+- PostgreSQL or a suitable relational database.
+- Phone OTP authentication.
+- Cloud image storage.
+- Push notification service.
+- Map integration.
+- Payment gateway.
+
+Create separate entities for:
+
+- Users.
+- User roles.
+- Businesses.
+- Branches.
+- Employees.
+- Permissions.
+- Invitations.
+- Customers.
+- Suppliers.
+- Products.
+- Product variants.
+- Categories.
+- Inventory.
+- Inventory transactions.
+- Purchases.
+- Purchase items.
+- Orders.
+- Order items.
+- Payments.
+- Refunds.
+- Invoices.
+- POS transactions.
+- Cash register shifts.
+- Expenses.
+- Credit transactions.
+- Loyalty transactions.
+- Enquiries.
+- Reviews.
+- Delivery assignments.
+- Notifications.
+- Subscriptions.
+- Audit records.
+
+Every business-owned record must be linked to the correct business.
+
+Every branch-specific record must also be linked to the correct branch.
+
+Enforce these relationships and access rules on the backend.
+
+Do not rely on the Android interface alone to protect business information.
+
+---
+
+# PART 40 – IMPORTANT BUSINESS RULES
+
+Implement the following rules throughout the application.
+
+1. One business cannot view another business's private data.
+2. One branch cannot modify another branch's inventory without permission.
+3. Customers cannot access Admin or Partner features.
+4. Employees only see their assigned permissions.
+5. Stock must be checked before orders are accepted.
+6. POS sales and online orders must use consistent inventory records.
+7. Completed invoices must have an audit trail.
+8. Payments must be verified.
+9. Refunds must be recorded.
+10. Product price changes must be logged.
+11. Important stock changes must have a reason.
+12. Business financial reports must use actual transaction records.
+13. Subscription access must be enforced by the backend.
+14. Customer location must not be collected unnecessarily.
+15. Sensitive customer and employee data must be protected.
+16. Important actions must record who performed them and when.
+17. No important financial or stock transaction should be silently deleted.
+
+---
+
+# PART 41 – DESIGN REQUIREMENTS
+
+Create a modern, professional, easy-to-use interface.
+
+The app should have a consistent design language.
+
+Use:
+
+- Clear typography.
+- Simple buttons.
+- Proper spacing.
+- Consistent icons.
+- Clear form labels.
+- High-quality images.
+- Easy navigation.
+- Responsive layouts.
+- Loading indicators.
+- Success messages.
+- Error messages.
+- Empty states.
+- Confirmation messages.
+
+Support English, Hindi, and Bengali initially.
+
+Prepare the application for additional languages.
+
+Give customers a simple shopping experience.
+
+Give Admins a powerful but understandable dashboard.
+
+Give employees a fast, task-focused interface.
+
+---
+
+# PART 42 – COMPLETE TESTING REQUIREMENTS
+
+Before declaring the software complete, perform real functional tests.
+
+Test the entire customer journey.
+
+1. Customer opens app.
+2. Customer registers using OTP.
+3. Customer sees available shops.
+4. Customer selects a shop.
+5. Customer views its products.
+6. Customer adds products to cart.
+7. Customer checks out.
+8. Customer completes an available payment method.
+9. Shop receives order.
+10. Shop accepts order.
+11. Stock updates correctly.
+12. Customer receives order updates.
+13. Order is completed.
+14. Customer receives invoice.
+
+Test the entire business journey.
+
+1. Owner registers business.
+2. Owner completes verification.
+3. Owner creates branch.
+4. Owner adds products.
+5. Owner uploads stock.
+6. Owner invites employee.
+7. Employee logs in.
+8. Employee performs authorized operations.
+9. Employee cannot access restricted operations.
+10. Owner creates POS bill.
+11. Inventory updates.
+12. Reports update.
+13. Owner adds supplier purchase.
+14. Stock and supplier records update.
+15. Owner records expenses.
+16. Financial reports update.
+
+Also test:
+
+- Multiple branches.
+- Simultaneous purchases.
+- Stock reservations.
+- Returns.
+- Refunds.
+- Failed payments.
+- Offline sales.
+- Synchronization.
+- Subscription expiry.
+- Unauthorized access.
+- Account deactivation.
+- Backup and recovery.
+
+Create automated tests wherever possible.
+
+---
+
+# PART 43 – DEVELOPMENT ORDER
+
+Do not attempt to build all modules simultaneously.
+
+Develop in the following order.
+
+PHASE 1:
+- Project setup.
+- Authentication.
+- Customer registration.
+- Admin registration.
+- Partner invitations.
+- User roles.
+
+PHASE 2:
+- Business registration.
+- Business approval.
+- Branch management.
+- Database isolation.
+- Permissions.
+
+PHASE 3:
+- Product management.
+- Categories.
+- Barcode.
+- Inventory.
+- Stock transactions.
+
+PHASE 4:
+- Customer homepage.
+- Shop discovery.
+- Storefront.
+- Product details.
+- Search.
+- Maps.
+
+PHASE 5:
+- Cart.
+- Checkout.
+- Orders.
+- Payment integration.
+- Notifications.
+
+PHASE 6:
+- POS.
+- Invoices.
+- Cash register.
+- Printer support.
+
+PHASE 7:
+- Suppliers.
+- Purchases.
+- Expenses.
+- Credit ledger.
+- Financial reports.
+
+PHASE 8:
+- Delivery.
+- Loyalty.
+- Customer communication.
+- Reviews.
+- Returns.
+
+PHASE 9:
+- Analytics.
+- Subscriptions.
+- Web dashboard.
+- Offline support.
+- Multiple languages.
+
+PHASE 10:
+- Security testing.
+- Performance optimization.
+- Backup and recovery.
+- Production deployment.
+
+Every completed phase must be connected to the earlier phases and must be tested before proceeding.
+
+---
+
+# PART 44 – FINAL DELIVERABLES
+
+Provide:
+
+1. Complete Android Studio project.
+2. Complete Kotlin source code.
+3. Complete backend source code.
+4. Database schema and migration files.
+5. API documentation.
+6. Customer application.
+7. Admin application module.
+8. Partner application module.
+9. Platform Super Admin panel.
+10. Responsive Admin web dashboard.
+11. Inventory management.
+12. Barcode scanning.
+13. POS billing.
+14. PDF invoices.
+15. Payment integration.
+16. Map integration.
+17. Notifications.
+18. Supplier and purchase management.
+19. Expenses and financial reports.
+20. Subscription system.
+21. Automated test suite.
+22. Installation guide.
+23. Configuration guide.
+24. Deployment guide.
+25. Testing APK.
+26. Release-ready Android build.
+
+Clearly list all required API keys, payment-provider credentials, hosting requirements, and third-party account approvals.
+
+Do not claim an external service is operational until it has been properly configured and tested.
+
+---
+
+# FINAL INSTRUCTION TO THE DEVELOPMENT TEAM
+
+Build this application as a complete, connected business ecosystem.
+
+Every screen must lead to a meaningful next step.
+
+Every important button must perform its intended action.
+
+Every form must validate and save information correctly.
+
+Every sale must create a financial transaction.
+
+Every inventory change must create a stock record.
+
+Every order must reach the correct branch.
+
+Every employee must receive only authorized access.
+
+Every customer must see the correct shop and its products.
+
+Every business must have complete separation from other businesses.
+
+The application must be easy for ordinary shopkeepers and customers to understand, even without technical knowledge.
+
+Prioritize accurate billing, reliable inventory, security, simplicity, and a well-organized user experience.
+
+Build a real working product that can be tested, deployed, maintained, and expanded into a large multi-business SaaS platform.
+
+Do not stop after creating the UI. Implement the database, backend, business logic, APIs, authentication, notifications, and integrations required to make the complete system work.

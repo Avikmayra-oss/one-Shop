@@ -1,0 +1,601 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated ONE SHOP user account with verified mobile link and role memberships.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "fullName": { "type": "string" },
+        "mobileNumber": { "type": "string" },
+        "mobileVerified": { "type": "boolean" },
+        "email": { "type": "string" },
+        "preferredLanguage": { "type": "string", "enum": ["en", "hi", "bn"] },
+        "cityArea": { "type": "string" },
+        "photoUri": { "type": "string" },
+        "savedAddresses": { "type": "array" },
+        "favouriteShopIds": { "type": "array" },
+        "recentShopIds": { "type": "array" },
+        "promoNotifications": { "type": "boolean" },
+        "loyaltyPoints": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "MobileInvitePointer": {
+      "title": "MobileInvitePointer",
+      "description": "Pointer keyed by mobile number for authorized employee invitations.",
+      "type": "object",
+      "properties": {
+        "mobileNumber": { "type": "string" },
+        "businessId": { "type": "string" },
+        "businessName": { "type": "string" },
+        "branchId": { "type": "string" },
+        "branchName": { "type": "string" },
+        "employeeDocId": { "type": "string" },
+        "designation": { "type": "string" },
+        "permissions": { "type": "array" },
+        "ownerUid": { "type": "string" },
+        "status": { "type": "string", "enum": ["Pending", "Accepted", "Revoked"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["mobileNumber", "businessId", "branchId", "ownerUid", "status", "createdAt", "updatedAt"]
+    },
+    "Business": {
+      "title": "Business",
+      "description": "Registered merchant business entity with approval status, subscription plan, and staff roster.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "ownerMobile": { "type": "string" },
+        "ownerEmail": { "type": "string" },
+        "businessName": { "type": "string" },
+        "categories": { "type": "array" },
+        "description": { "type": "string" },
+        "logoUri": { "type": "string" },
+        "contactNumber": { "type": "string" },
+        "address": { "type": "string" },
+        "area": { "type": "string" },
+        "city": { "type": "string" },
+        "state": { "type": "string" },
+        "pinCode": { "type": "string" },
+        "country": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "operatingHours": { "type": "string" },
+        "closingDays": { "type": "string" },
+        "deliveryEnabled": { "type": "boolean" },
+        "pickupEnabled": { "type": "boolean" },
+        "gstin": { "type": "string" },
+        "documentNames": { "type": "array" },
+        "status": { "type": "string", "enum": ["Draft", "Submitted", "UnderReview", "Approved", "Rejected", "Suspended"] },
+        "rejectionReason": { "type": "string" },
+        "subscriptionTier": { "type": "string", "enum": ["BASIC", "GROWTH", "PREMIUM"] },
+        "subscriptionStatus": { "type": "string", "enum": ["Trial", "Active", "Grace", "Expired"] },
+        "creditEnabled": { "type": "boolean" },
+        "setupCompleted": { "type": "boolean" },
+        "staffUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "ownerName", "businessName", "status", "subscriptionTier", "subscriptionStatus", "createdAt", "updatedAt"]
+    },
+    "Branch": {
+      "title": "Branch",
+      "description": "Physical shop branch belonging to a business with coordinates, delivery radius, and hours.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "businessName": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "staffUids": { "type": "array" },
+        "branchName": { "type": "string" },
+        "categories": { "type": "array" },
+        "address": { "type": "string" },
+        "area": { "type": "string" },
+        "city": { "type": "string" },
+        "pinCode": { "type": "string" },
+        "contactNumber": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "openingHours": { "type": "string" },
+        "deliveryEnabled": { "type": "boolean" },
+        "deliveryFee": { "type": "number" },
+        "minOrderAmount": { "type": "number" },
+        "serviceableAreas": { "type": "string" },
+        "active": { "type": "boolean" },
+        "businessApproved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "branchName", "address", "active", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Product catalog entry for a business.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "branchId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "staffUids": { "type": "array" },
+        "name": { "type": "string" },
+        "categoryName": { "type": "string" },
+        "description": { "type": "string" },
+        "sku": { "type": "string" },
+        "barcode": { "type": "string" },
+        "purchasePrice": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "discountPrice": { "type": "number" },
+        "taxPercent": { "type": "number" },
+        "unit": { "type": "string" },
+        "variants": { "type": "array" },
+        "imageUrl": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "branchId", "ownerUid", "name", "sku", "sellingPrice", "active", "createdAt", "updatedAt"]
+    },
+    "InventoryItem": {
+      "title": "InventoryItem",
+      "description": "Branch-specific physical and reserved stock tracking.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "branchId": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "sku": { "type": "string" },
+        "barcode": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "staffUids": { "type": "array" },
+        "physicalStock": { "type": "integer" },
+        "reservedStock": { "type": "integer" },
+        "minStockLevel": { "type": "integer" },
+        "damagedStock": { "type": "integer" },
+        "expiryDate": { "type": "string" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "branchId", "productId", "ownerUid", "physicalStock", "reservedStock", "minStockLevel", "active", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer online order with atomic stock reservation, payment status, and status history.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "businessName": { "type": "string" },
+        "branchId": { "type": "string" },
+        "branchName": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "staffUids": { "type": "array" },
+        "customerUid": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerMobile": { "type": "string" },
+        "fulfillmentType": { "type": "string", "enum": ["Pickup", "Delivery"] },
+        "deliveryAddress": { "type": "string" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "couponCode": { "type": "string" },
+        "paymentMethod": { "type": "string" },
+        "paymentStatus": { "type": "string", "enum": ["Pending", "Processing", "Successful", "Failed", "PartiallyRefunded", "Refunded"] },
+        "orderStatus": { "type": "string", "enum": ["Placed", "Accepted", "Processing", "ReadyForPickup", "OutForDelivery", "Completed", "Cancelled", "Refunded"] },
+        "invoiceNumber": { "type": "string" },
+        "assignedDeliveryUid": { "type": "string" },
+        "assignedDeliveryName": { "type": "string" },
+        "customerNotes": { "type": "string" },
+        "statusHistory": { "type": "array" },
+        "returnStatus": { "type": "string" },
+        "returnReason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "branchId", "ownerUid", "customerUid", "fulfillmentType", "totalAmount", "paymentMethod", "paymentStatus", "orderStatus", "createdAt", "updatedAt"]
+    },
+    "BusinessCategory": {
+      "title": "BusinessCategory",
+      "description": "Shop-configured product category.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "staffUids": { "type": "array" },
+        "name": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "name", "active", "createdAt"]
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "Branch-assigned employee with granular backend permissions.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "branchId": { "type": "string" },
+        "branchName": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "employeeUid": { "type": "string" },
+        "name": { "type": "string" },
+        "mobileNumber": { "type": "string" },
+        "designation": { "type": "string" },
+        "permissions": { "type": "array" },
+        "status": { "type": "string", "enum": ["Invited", "Active", "Revoked"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "branchId", "ownerUid", "mobileNumber", "designation", "status", "createdAt", "updatedAt"]
+    },
+    "StockMovement": {
+      "title": "StockMovement",
+      "description": "Immutable stock audit entry recording every quantity delta and reason.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "branchId": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "staffUids": { "type": "array" },
+        "delta": { "type": "integer" },
+        "reason": { "type": "string" },
+        "performedByUid": { "type": "string" },
+        "referenceId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "branchId", "productId", "ownerUid", "delta", "reason", "performedByUid", "createdAt"]
+    },
+    "StockTransfer": {
+      "title": "StockTransfer",
+      "description": "Inter-branch stock transfer workflow record.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "sourceBranchId": { "type": "string" },
+        "destinationBranchId": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "ownerUid": { "type": "string" },
+        "staffUids": { "type": "array" },
+        "status": { "type": "string", "enum": ["Dispatched", "Completed", "Cancelled"] },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "sourceBranchId", "destinationBranchId", "productId", "quantity", "ownerUid", "status", "createdAt", "updatedAt"]
+    },
+    "PosTransaction": {
+      "title": "PosTransaction",
+      "description": "Counter POS sale invoice record with offline idempotency key.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "branchId": { "type": "string" },
+        "branchName": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "staffUids": { "type": "array" },
+        "cashierUid": { "type": "string" },
+        "clientTransactionId": { "type": "string" },
+        "invoiceNumber": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerMobile": { "type": "string" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string" },
+        "status": { "type": "string", "enum": ["Completed", "Voided"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "branchId", "ownerUid", "cashierUid", "clientTransactionId", "invoiceNumber", "totalAmount", "paymentMethod", "status", "createdAt"]
+    },
+    "CashShift": {
+      "title": "CashShift",
+      "description": "Cash register shift open/close reconciliation record.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "branchId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "staffUids": { "type": "array" },
+        "employeeUid": { "type": "string" },
+        "employeeName": { "type": "string" },
+        "openingCash": { "type": "number" },
+        "cashSales": { "type": "number" },
+        "cashRefunds": { "type": "number" },
+        "expectedCash": { "type": "number" },
+        "actualCash": { "type": "number" },
+        "difference": { "type": "number" },
+        "status": { "type": "string", "enum": ["Open", "Closed"] },
+        "openedAt": { "type": "string", "format": "date-time" },
+        "closedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "branchId", "ownerUid", "employeeUid", "openingCash", "status", "openedAt"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Business supplier profile and outstanding payable balance.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "staffUids": { "type": "array" },
+        "name": { "type": "string" },
+        "contactNumber": { "type": "string" },
+        "address": { "type": "string" },
+        "email": { "type": "string" },
+        "gstin": { "type": "string" },
+        "notes": { "type": "string" },
+        "outstandingBalance": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "name", "contactNumber", "outstandingBalance", "active", "createdAt", "updatedAt"]
+    },
+    "Purchase": {
+      "title": "Purchase",
+      "description": "Supplier purchase bill and physical receipt status.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "branchId": { "type": "string" },
+        "supplierId": { "type": "string" },
+        "supplierName": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "staffUids": { "type": "array" },
+        "items": { "type": "array" },
+        "totalAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["Pending", "Partial", "Received"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "branchId", "supplierId", "ownerUid", "totalAmount", "status", "createdAt", "updatedAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Recorded business expense entry.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "branchId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "staffUids": { "type": "array" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "amount": { "type": "number" },
+        "paymentMethod": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "branchId", "ownerUid", "title", "category", "amount", "createdAt"]
+    },
+    "CreditEntry": {
+      "title": "CreditEntry",
+      "description": "Udhaar customer credit sale or repayment record.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "businessName": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "staffUids": { "type": "array" },
+        "customerUid": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerMobile": { "type": "string" },
+        "entryType": { "type": "string", "enum": ["CreditSale", "Repayment"] },
+        "amount": { "type": "number" },
+        "creditLimit": { "type": "number" },
+        "note": { "type": "string" },
+        "correctionRequested": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "customerUid", "entryType", "amount", "createdAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Shop discount coupon and loyalty offer.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "staffUids": { "type": "array" },
+        "code": { "type": "string" },
+        "discountType": { "type": "string", "enum": ["Percent", "Fixed"] },
+        "discountValue": { "type": "number" },
+        "minPurchase": { "type": "number" },
+        "pointsPerHundred": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "code", "discountType", "discountValue", "active", "createdAt"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Customer-to-shop enquiry thread.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "businessName": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "staffUids": { "type": "array" },
+        "customerUid": { "type": "string" },
+        "customerName": { "type": "string" },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "reply": { "type": "string" },
+        "status": { "type": "string", "enum": ["Open", "Replied"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "customerUid", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified customer rating and shop reply.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "customerUid": { "type": "string" },
+        "customerName": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "ownerReply": { "type": "string" },
+        "reported": { "type": "boolean" },
+        "moderatedHidden": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "customerUid", "rating", "comment", "reported", "moderatedHidden", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "In-app notification routed to Customer, Admin, or Partner target screens.",
+      "type": "object",
+      "properties": {
+        "recipientUid": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "category": { "type": "string" },
+        "targetRoute": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientUid", "title", "body", "category", "read", "createdAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Platform-wide Super Admin announcement.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "active", "createdByUid", "createdAt"]
+    },
+    "SuperAdminRecord": {
+      "title": "SuperAdminRecord",
+      "description": "Authorized platform Super Admin operator record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["SUPER_ADMIN"] },
+        "active": { "type": "boolean" },
+        "authorizedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "active", "authorizedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/superAdmins/{adminUid}": {
+      "schema": { "$ref": "#/entities/SuperAdminRecord" },
+      "description": "Authorized Super Admin accounts."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account and role preferences."
+    },
+    "/mobileInvites/{mobileNumber}": {
+      "schema": { "$ref": "#/entities/MobileInvitePointer" },
+      "description": "Verified mobile lookup for pending employee invitations."
+    },
+    "/businesses/{businessId}": {
+      "schema": { "$ref": "#/entities/Business" },
+      "description": "Registered businesses."
+    },
+    "/branches/{branchId}": {
+      "schema": { "$ref": "#/entities/Branch" },
+      "description": "Shop branches discoverable by customers and managed by owners."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Branch-scoped product catalog items."
+    },
+    "/inventory/{inventoryId}": {
+      "schema": { "$ref": "#/entities/InventoryItem" },
+      "description": "Branch stock levels with physical and reserved quantities."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer online orders."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User-scoped notifications."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Platform announcements managed by Super Admin."
+    },
+    "/businesses/{businessId}/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/BusinessCategory" },
+      "description": "Shop product categories."
+    },
+    "/businesses/{businessId}/employees/{employeeId}": {
+      "schema": { "$ref": "#/entities/Employee" },
+      "description": "Business employee assignments and permissions."
+    },
+    "/businesses/{businessId}/stockMovements/{movementId}": {
+      "schema": { "$ref": "#/entities/StockMovement" },
+      "description": "Immutable stock movement audit log."
+    },
+    "/businesses/{businessId}/stockTransfers/{transferId}": {
+      "schema": { "$ref": "#/entities/StockTransfer" },
+      "description": "Inter-branch stock transfers."
+    },
+    "/businesses/{businessId}/posTransactions/{txId}": {
+      "schema": { "$ref": "#/entities/PosTransaction" },
+      "description": "POS counter sales and invoices."
+    },
+    "/businesses/{businessId}/cashShifts/{shiftId}": {
+      "schema": { "$ref": "#/entities/CashShift" },
+      "description": "Employee cash register shifts."
+    },
+    "/businesses/{businessId}/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/Supplier" },
+      "description": "Business suppliers."
+    },
+    "/businesses/{businessId}/purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/Purchase" },
+      "description": "Supplier purchase orders and receipts."
+    },
+    "/businesses/{businessId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Business expense records."
+    },
+    "/businesses/{businessId}/creditEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/CreditEntry" },
+      "description": "Customer Udhaar credit ledger."
+    },
+    "/businesses/{businessId}/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Shop discount coupons and loyalty configuration."
+    },
+    "/businesses/{businessId}/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Customer shop enquiries."
+    },
+    "/businesses/{businessId}/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Verified shop reviews."
+    }
+  }
+}
